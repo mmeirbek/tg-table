@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "class": "10A",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "start_time": "08:30",
+      "end_time": "09:15",
+      "subject": "Mathematics",
+      "teacher": "John Smith",
+      "room": "204"
+    },
+    {
+      "lesson_number": 2,
+      "start_time": "09:25",
+      "end_time": "10:10",
+      "subject": "Chemistry",
+      "teacher": "Anna Lee",
+      "room": "301"
+    }
+  ],
+  "replacements": [
+    {
+      "lesson_number": 2,
+      "status": "replaced",
+      "old_subject": "Chemistry",
+      "new_subject": "Physics",
+      "new_teacher": "Alex Brown",
+      "new_room": "105"
+    }
+  ]
+}

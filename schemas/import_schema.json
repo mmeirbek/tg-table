@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tg-table.local/schemas/import.schema.json",
+  "title": "TG Table schedule import",
+  "description": "One school day of one class, a list of such days, or a bundle with bells, directories and days (the format of the export).",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/day"
+    },
+    {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/day"
+      }
+    },
+    {
+      "$ref": "#/$defs/bundle"
+    }
+  ],
+  "$defs": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "\\S"
+    },
+    "nullableName": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/name"
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "lessonNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "bell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lesson_number",
+        "start_time",
+        "end_time"
+      ],
+      "properties": {
+        "lesson_number": {
+          "$ref": "#/$defs/lessonNumber"
+        },
+        "start_time": {
+          "$ref": "#/$defs/time"
+        },
+        "end_time": {
+          "$ref": "#/$defs/time"
+        }
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lesson_number",
+        "subject"
+      ],
+      "properties": {
+        "lesson_number": {
+          "$ref": "#/$defs/lessonNumber"
+        },
+        "start_time": {
+          "$ref": "#/$defs/time"
+        },
+        "end_time": {
+          "$ref": "#/$defs/time"
+        },
+        "subject": {
+          "$ref": "#/$defs/name"
+        },
+        "teacher": {
+          "$ref": "#/$defs/nullableName"
+        },
+        "room": {
+          "$ref": "#/$defs/roomName"
+        },
+        "homework": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000
+        }
+      }
+    },
+    "replacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lesson_number",
+        "status"
+      ],
+      "properties": {
+        "lesson_number": {
+          "$ref": "#/$defs/lessonNumber"
+        },
+        "status": {
+          "enum": [
+            "replaced",
+            "cancelled"
+          ]
+        },
+        "old_subject": {
+          "$ref": "#/$defs/name"
+        },
+        "new_subject": {
+          "$ref": "#/$defs/name"
+        },
+        "new_teacher": {
+          "$ref": "#/$defs/nullableName"
+        },
+        "new_room": {
+          "$ref": "#/$defs/roomName"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "replaced"
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "new_subject"
+            ]
+          },
+          {
+            "required": [
+              "new_teacher"
+            ]
+          },
+          {
+            "required": [
+              "new_room"
+            ]
+          }
+        ]
+      }
+    },
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "class"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "class": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "\\S"
+        },
+        "lessons": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/lesson"
+          }
+        },
+        "replacements": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/replacement"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "lessons"
+          ]
+        },
+        {
+          "required": [
+            "replacements"
+          ]
+        }
+      ]
+    },
+    "nameList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/name"
+      }
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "exported_at": {
+          "type": "string"
+        },
+        "bells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bell"
+          }
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "\\S"
+          }
+        },
+        "teachers": {
+          "$ref": "#/$defs/nameList"
+        },
+        "subjects": {
+          "$ref": "#/$defs/nameList"
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "\\S"
+          }
+        },
+        "schedules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/day"
+          }
+        }
+      }
+    },
+    "roomName": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "\\S"
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

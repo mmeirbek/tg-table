@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "bells": [
+    {
+      "lesson_number": 1,
+      "start_time": "08:30",
+      "end_time": "09:15"
+    },
+    {
+      "lesson_number": 2,
+      "start_time": "09:25",
+      "end_time": "10:10"
+    },
+    {
+      "lesson_number": 3,
+      "start_time": "10:25",
+      "end_time": "11:10"
+    },
+    {
+      "lesson_number": 4,
+      "start_time": "11:25",
+      "end_time": "12:10"
+    },
+    {
+      "lesson_number": 5,
+      "start_time": "12:20",
+      "end_time": "13:05"
+    },
+    {
+      "lesson_number": 6,
+      "start_time": "13:15",
+      "end_time": "14:00"
+    }
+  ],
+  "schedules": [
+    {
+      "date": "2026-12-07",
+      "class": "10A",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "class": "10B",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "class": "10A",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        }
+      ],
+      "replacements": [
+        {
+          "lesson_number": 2,
+          "status": "replaced",
+          "old_subject": "Kazakh language",
+          "new_teacher": "Alex Brown",
+          "new_room": "105",
+          "reason": "Teacher is ill"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "class": "10B",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "class": "10A",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "class": "10B",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "class": "10A",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "class": "10B",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "class": "10A",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "class": "10B",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "Physics",
+          "teacher": "Alex Brown",
+          "room": "105",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        },
+        {
+          "lesson_number": 5,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        },
+        {
+          "lesson_number": 6,
+          "subject": "English",
+          "teacher": "Sarah Connor",
+          "room": "210"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "class": "10A",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "class": "10B",
+      "lessons": [
+        {
+          "lesson_number": 1,
+          "subject": "Kazakh language",
+          "teacher": "Aigerim Nurlanovna",
+          "room": "112",
+          "homework": "Read the next paragraph"
+        },
+        {
+          "lesson_number": 2,
+          "subject": "History of Kazakhstan",
+          "teacher": "Mark Twain",
+          "room": "110"
+        },
+        {
+          "lesson_number": 3,
+          "subject": "Mathematics",
+          "teacher": "John Smith",
+          "room": "204"
+        },
+        {
+          "lesson_number": 4,
+          "subject": "Chemistry",
+          "teacher": "Anna Lee",
+          "room": "301"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Start everything:  docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tgtable
+      POSTGRES_USER: tgtable
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tgtable}
+      TZ: Asia/Aqtau
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tgtable -d tgtable"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      target: app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://tgtable:${POSTGRES_PASSWORD:-tgtable}@db:5432/tgtable
+      ADMIN_HOST: 0.0.0.0
+      ADMIN_PORT: "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${ADMIN_BIND:-127.0.0.1}:${ADMIN_PORT:-8000}:8000"
+
+volumes:
+  pgdata:

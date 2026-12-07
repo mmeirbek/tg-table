@@ -1,0 +1,13 @@
+aiogram==3.34.0
+SQLAlchemy[asyncio]==2.1.10
+asyncpg==0.32.0
+alembic==1.20.1
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+APScheduler==3.11.3
+jsonschema==4.26.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+itsdangerous==2.2.0
+python-multipart==0.0.34
+tzdata==2026.6

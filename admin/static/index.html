@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TG Table — администрирование</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <h1>TG Table</h1>
+      <p class="muted">Панель администратора</p>
+      <label>Логин<input name="username" autocomplete="username" required></label>
+      <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Войти</button>
+      <p id="login-error" class="error" hidden></p>
+    </form>
+  </section>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <strong>TG Table</strong>
+      <nav id="tabs">
+        <button data-tab="overview" class="active">Обзор</button>
+        <button data-tab="schedule">Расписание</button>
+        <button data-tab="replacements">Замены</button>
+        <button data-tab="directory">Справочники</button>
+        <button data-tab="import">Импорт</button>
+        <button data-tab="export">Экспорт</button>
+        <button data-tab="notifications">Уведомления</button>
+      </nav>
+      <button id="logout" class="ghost">Выйти</button>
+    </header>
+
+    <main>
+      <div id="toast" class="toast" hidden></div>
+
+      <section data-panel="overview">
+        <h2>Обзор</h2>
+        <div id="overview" class="grid-cards"></div>
+      </section>
+
+      <section data-panel="schedule" hidden>
+        <h2>Расписание</h2>
+        <div class="toolbar">
+          <label>Класс<select id="sch-class"></select></label>
+          <button id="sch-prev" class="ghost" title="Предыдущая неделя">←</button>
+          <label>Неделя<input type="date" id="sch-week"></label>
+          <button id="sch-next" class="ghost" title="Следующая неделя">→</button>
+          <button id="sch-add" class="primary">Добавить урок</button>
+          <button id="sch-copy" class="ghost">Копировать неделю на следующую</button>
+        </div>
+        <div id="sch-days"></div>
+      </section>
+
+      <section data-panel="replacements" hidden>
+        <h2>Замены</h2>
+        <form id="repl-form" class="card form-grid">
+          <h3>Новая замена</h3>
+          <label>Класс<select name="class_id" id="repl-class" required></select></label>
+          <label>Дата<input type="date" name="date" id="repl-date" required></label>
+          <label>Урок<select name="lesson_number" id="repl-lesson" required></select></label>
+          <label>Тип<select name="status" id="repl-status">
+            <option value="replaced">Замена</option>
+            <option value="cancelled">Урок отменён</option>
+          </select></label>
+          <label class="repl-new">Новый предмет<select name="new_subject_id" data-dir="subjects" data-empty="— без изменений —"></select></label>
+          <label class="repl-new">Новый учитель<select name="new_teacher_id" data-dir="teachers" data-empty="— без изменений —"></select></label>
+          <label class="repl-new">Новый кабинет<select name="new_room_id" data-dir="rooms" data-empty="— без изменений —"></select></label>
+          <label class="wide">Причина (необязательно)<input name="reason" maxlength="500"></label>
+          <div class="wide"><button type="submit" class="primary">Сохранить и уведомить</button></div>
+        </form>
+        <div class="toolbar">
+          <label>С<input type="date" id="repl-from"></label>
+          <label>По<input type="date" id="repl-to"></label>
+          <label class="check"><input type="checkbox" id="repl-revoked" checked> показывать отменённые</label>
+          <button id="repl-refresh" class="ghost">Обновить</button>
+        </div>
+        <div class="table-wrap"><table id="repl-table"></table></div>
+      </section>
+
+      <section data-panel="directory" hidden>
+        <h2>Справочники</h2>
+        <div class="grid-cards" id="dirs"></div>
+        <div class="card">
+          <h3>Звонки</h3>
+          <p class="muted">Время уроков по умолчанию. Используется, если в уроке не указано время.</p>
+          <div class="table-wrap"><table id="bells-table"></table></div>
+          <div class="toolbar">
+            <button id="bell-add" class="ghost">Добавить строку</button>
+            <button id="bell-save" class="primary">Сохранить звонки</button>
+          </div>
+        </div>
+      </section>
+
+      <section data-panel="import" hidden>
+        <h2>Импорт расписания (JSON)</h2>
+        <div class="card">
+          <p>Файл проверяется перед записью; при ошибках ничего не сохраняется.
+             Формат описан в <a href="/api/schema" target="_blank">JSON Schema</a> и в README.</p>
+          <div class="toolbar">
+            <input type="file" id="imp-file" accept=".json,application/json">
+            <button id="imp-check" class="ghost">Проверить</button>
+            <label class="check"><input type="checkbox" id="imp-notify" checked> уведомить о заменах</label>
+            <button id="imp-run" class="primary" disabled>Импортировать</button>
+          </div>
+          <div id="imp-report"></div>
+        </div>
+      </section>
+
+      <section data-panel="export" hidden>
+        <h2>Экспорт в JSON</h2>
+        <div class="card">
+          <p>Файл экспорта можно загрузить обратно через «Импорт».</p>
+          <div class="toolbar">
+            <label>С<input type="date" id="exp-from"></label>
+            <label>По<input type="date" id="exp-to"></label>
+            <label>Класс<select id="exp-class" data-dir="classes" data-empty="Все классы"></select></label>
+            <a id="exp-link" class="button primary" href="#">Скачать</a>
+          </div>
+        </div>
+      </section>
+
+      <section data-panel="notifications" hidden>
+        <h2>Уведомления</h2>
+        <div class="toolbar">
+          <label>Статус<select id="ntf-status">
+            <option value="">Все</option>
+            <option value="pending">В очереди</option>
+            <option value="sent">Отправлено</option>
+            <option value="failed">Ошибка</option>
+            <option value="blocked">Бот заблокирован</option>
+            <option value="skipped">Пропущено</option>
+          </select></label>
+          <button id="ntf-refresh" class="ghost">Обновить</button>
+          <button id="ntf-retry" class="ghost">Повторить неудачные</button>
+        </div>
+        <div class="table-wrap"><table id="ntf-table"></table></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="lesson-dialog">
+    <form id="lesson-form" method="dialog" class="form-grid">
+      <h3 id="lesson-title">Урок</h3>
+      <input type="hidden" name="id">
+      <label>Класс<select name="class_id" data-dir="classes" required></select></label>
+      <label>Дата<input type="date" name="date" required></label>
+      <label>№ урока<input type="number" name="lesson_number" min="1" max="20" required></label>
+      <label>Начало<input type="time" name="start_time"></label>
+      <label>Конец<input type="time" name="end_time"></label>
+      <label>Предмет<select name="subject_id" data-dir="subjects" required></select></label>
+      <label>Учитель<select name="teacher_id" data-dir="teachers" data-empty="—"></select></label>
+      <label>Кабинет<select name="room_id" data-dir="rooms" data-empty="—"></select></label>
+      <label class="wide">Домашнее задание<textarea name="homework" rows="2" maxlength="2000"></textarea></label>
+      <p class="muted wide">Пустое время — берётся из звонков.</p>
+      <div class="wide actions">
+        <button type="button" id="lesson-cancel" class="ghost">Отмена</button>
+        <button type="submit" class="primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
