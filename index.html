@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TG Table — расписание и замены в Telegram</title>
+<meta name="description" content="Telegram-бот школьного расписания и замен уроков. Қазақша, русский, English.">
+<meta property="og:title" content="TG Table">
+<meta property="og:description" content="Расписание и замены уроков в Telegram">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
+<style>
+  :root {
+    --bg: #f4f5f2; --card: #fff; --ink: #1d2321; --muted: #66706b;
+    --line: #dde1dc; --accent: #1f6f5c; --accent-dark: #185a4a; --radius: 12px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: var(--bg);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .logo { font-weight: 700; font-size: 18px; }
+  .langs { display: flex; gap: 4px; }
+  .langs button {
+    font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hero { padding: 48px 0 40px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 16px; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff;
+    text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 24px; border-radius: 10px;
+  }
+  .cta:hover { background: var(--accent-dark); }
+  .cta svg { width: 22px; height: 22px; fill: currentColor; }
+  .handle { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; padding: 8px 0 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .card .ic { font-size: 26px; }
+  .card h3 { margin: 8px 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  ol.steps { padding-left: 22px; margin: 0 0 40px; }
+  ol.steps li { margin-bottom: 8px; }
+  .menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 48px; }
+  .menu span { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">📅 TG Table</div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="kk">KZ</button>
+      <button data-lang="ru">RU</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="title"></h1>
+    <p class="lead" data-i18n="lead"></p>
+    <a class="cta" href="https://t.me/TG_tablee_bot" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      <span data-i18n="cta"></span>
+    </a>
+    <span class="handle">@TG_tablee_bot</span>
+  </section>
+
+  <section class="grid">
+    <div class="card"><div class="ic">🗓</div><h3 data-i18n="f1h"></h3><p data-i18n="f1p"></p></div>
+    <div class="card"><div class="ic">🔄</div><h3 data-i18n="f2h"></h3><p data-i18n="f2p"></p></div>
+    <div class="card"><div class="ic">🔔</div><h3 data-i18n="f3h"></h3><p data-i18n="f3p"></p></div>
+    <div class="card"><div class="ic">🌐</div><h3 data-i18n="f4h"></h3><p data-i18n="f4p"></p></div>
+  </section>
+
+  <h2 data-i18n="howh"></h2>
+  <ol class="steps">
+    <li data-i18n="s1"></li>
+    <li data-i18n="s2"></li>
+    <li data-i18n="s3"></li>
+  </ol>
+
+  <h2 data-i18n="menuh"></h2>
+  <div class="menu">
+    <span data-i18n="m1"></span><span data-i18n="m2"></span><span data-i18n="m3"></span>
+    <span data-i18n="m4"></span><span data-i18n="m5"></span>
+  </div>
+
+  <footer>
+    <span data-i18n="foot"></span> ·
+    <a href="https://github.com/mmeirbek/tg-table">GitHub</a>
+  </footer>
+</div>
+
+<script>
+const T = {
+  kk: {
+    title: "Сабақ кестесі мен ауыстырулар — Telegram-да",
+    lead: "TG Table боты оқушылар мен мұғалімдерге бүгінгі, ертеңгі және апталық кестені көрсетеді, ал сабақ ауыстырылса — бірден хабарлайды.",
+    cta: "Telegram-да ашу",
+    f1h: "Кесте бір басуда", f1p: "Бүгін, ертең немесе бүкіл апта: уақыт, пән, мұғалім, кабинет және үй тапсырмасы.",
+    f2h: "Ауыстырулар туралы бірден", f2p: "Хабарлама тек қатысы барларға келеді: сол сыныптың оқушыларына және екі мұғалімге.",
+    f3h: "Кешкі еске салу", f3p: "Жексенбі–бейсенбі күндері 21:00-де ертеңгі сабақтар мен үй тапсырмасы. Баптауларда өшіруге болады.",
+    f4h: "Үш тіл", f4p: "Қазақша, орысша және ағылшынша — тілді кез келген уақытта ауыстыруға болады.",
+    howh: "Қалай бастауға болады",
+    s1: "Ботты ашып, /start басыңыз.",
+    s2: "Тілді және рөлді таңдаңыз: оқушы немесе мұғалім.",
+    s3: "Сыныбыңызды немесе тізімнен атыңызды таңдаңыз — дайын.",
+    menuh: "Бот мәзірі",
+    m1: "📅 Бүгін", m2: "➡️ Ертең", m3: "🗓 Апта", m4: "🔄 Ауыстырулар", m5: "⚙️ Баптаулар",
+    foot: "TG Table — мектеп кестесі мен ауыстырулар боты"
+  },
+  ru: {
+    title: "Расписание и замены уроков — в Telegram",
+    lead: "Бот TG Table показывает ученикам и учителям расписание на сегодня, завтра и неделю, а о замене урока сообщает сразу.",
+    cta: "Открыть в Telegram",
+    f1h: "Расписание в одно нажатие", f1p: "Сегодня, завтра или вся неделя: время, предмет, учитель, кабинет и домашнее задание.",
+    f2h: "Замены сразу", f2p: "Уведомление приходит только тем, кого замена касается: ученикам класса и двум учителям.",
+    f3h: "Вечерние напоминания", f3p: "С воскресенья по четверг в 21:00 — уроки и домашка на завтра. Можно отключить в настройках.",
+    f4h: "Три языка", f4p: "Казахский, русский и английский — язык можно сменить в любой момент.",
+    howh: "Как начать",
+    s1: "Откройте бота и нажмите /start.",
+    s2: "Выберите язык и роль: ученик или учитель.",
+    s3: "Выберите свой класс или своё имя из списка — готово.",
+    menuh: "Меню бота",
+    m1: "📅 Сегодня", m2: "➡️ Завтра", m3: "🗓 Неделя", m4: "🔄 Замены", m5: "⚙️ Настройки",
+    foot: "TG Table — бот школьного расписания и замен"
+  },
+  en: {
+    title: "School timetable and replacements — in Telegram",
+    lead: "The TG Table bot shows students and teachers today's, tomorrow's and this week's lessons, and tells them right away when a lesson is replaced.",
+    cta: "Open in Telegram",
+    f1h: "Timetable in one tap", f1p: "Today, tomorrow or the whole week: time, subject, teacher, room and homework.",
+    f2h: "Instant replacement alerts", f2p: "Only the people affected are notified: students of that class and the two teachers involved.",
+    f3h: "Evening reminders", f3p: "Sunday to Thursday at 21:00 — tomorrow's lessons and homework. Can be turned off in settings.",
+    f4h: "Three languages", f4p: "Kazakh, Russian and English — switch any time.",
+    howh: "How to start",
+    s1: "Open the bot and tap /start.",
+    s2: "Pick a language and a role: student or teacher.",
+    s3: "Choose your class or your name from the list — done.",
+    menuh: "Bot menu",
+    m1: "📅 Today", m2: "➡️ Tomorrow", m3: "🗓 This week", m4: "🔄 Replacements", m5: "⚙️ Settings",
+    foot: "TG Table — school timetable and replacements bot"
+  }
+};
+const TITLES = { kk: "TG Table — кесте мен ауыстырулар Telegram-да", ru: "TG Table — расписание и замены в Telegram", en: "TG Table — timetable and replacements in Telegram" };
+
+function setLang(lang) {
+  if (!T[lang]) lang = "ru";
+  document.documentElement.lang = lang;
+  document.title = TITLES[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T[lang][el.dataset.i18n]; });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+const browser = (navigator.language || "ru").slice(0, 2);
+setLang(saved || (T[browser] ? browser : "ru"));
+</script>
+</body>
+</html>
